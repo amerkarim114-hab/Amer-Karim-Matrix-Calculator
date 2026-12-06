@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amer Karim Matrix Calculator</title>
+<style>
+:root{--ink:#13212c;--muted:#5b7085;--line:#d8e1e8;--bg:#f5f8fa;--accent:#0b6f9c;--warn:#a3231b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+header{background:var(--ink);color:#fff;padding:18px 20px}
+header h1{margin:0;font-size:1.25rem}
+header p{margin:4px 0 0;color:#b9cddc;font-size:.9rem}
+main{max-width:920px;margin:0 auto;padding:18px}
+section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+h2{margin:0 0 10px;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+label{display:block;font-weight:600;font-size:.88rem;margin-bottom:4px}
+input{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fbfdfe;direction:ltr;text-align:left}
+.hint{color:var(--muted);font-size:.82rem;margin:6px 0 0}
+button{font:inherit;font-weight:600;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 18px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
+th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:right}
+td.num{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left}
+.err{color:var(--warn);font-weight:600}
+footer{color:var(--muted);font-size:.82rem;text-align:center;padding:8px 0 24px}
+</style>
+<header>
+  <h1>Amer Karim Matrix Calculator</h1>
+  <p>المحدد والمعكوس، ضرب المصفوفات، وحل المعادلات بطريقة كرامر</p>
+</header>
+<main>
+<section>
+  <h2>1) المحدد والمعكوس (2×2)</h2>
+  <div class="grid">
+    <div><label for="a">a</label><input id="a" value="4"></div>
+    <div><label for="b">b</label><input id="b" value="7"></div>
+    <div><label for="c">c</label><input id="c" value="2"></div>
+    <div><label for="d">d</label><input id="d" value="6"></div>
+  </div>
+  <p class="hint">المصفوفة [[a, b], [c, d]]. المحدد ad − bc. لو صفر فلا يوجد معكوس.</p>
+  <p style="margin-top:12px"><button onclick="runTwo()">احسب</button></p>
+  <div id="twoout"></div>
+</section>
+<section>
+  <h2>2) المحدد والمعكوس (3×3)</h2>
+  <div class="grid">
+    <div><label for="m11">a11</label><input id="m11" value="2"></div>
+    <div><label for="m12">a12</label><input id="m12" value="-1"></div>
+    <div><label for="m13">a13</label><input id="m13" value="0"></div>
+    <div><label for="m21">a21</label><input id="m21" value="-1"></div>
+    <div><label for="m22">a22</label><input id="m22" value="2"></div>
+    <div><label for="m23">a23</label><input id="m23" value="-1"></div>
+    <div><label for="m31">a31</label><input id="m31" value="0"></div>
+    <div><label for="m32">a32</label><input id="m32" value="-1"></div>
+    <div><label for="m33">a33</label><input id="m33" value="2"></div>
+  </div>
+  <p style="margin-top:12px"><button onclick="runThree()">احسب</button></p>
+  <div id="threeout"></div>
+</section>
+<section>
+  <h2>3) حل معادلتين بطريقة كرامر</h2>
+  <div class="grid">
+    <div><label for="e1a">a</label><input id="e1a" value="2"></div>
+    <div><label for="e1b">b</label><input id="e1b" value="3"></div>
+    <div><label for="e1c">الناتج</label><input id="e1c" value="7"></div>
+    <div><label for="e2a">c</label><input id="e2a" value="1"></div>
+    <div><label for="e2b">d</label><input id="e2b" value="-1"></div>
+    <div><label for="e2c">الناتج</label><input id="e2c" value="1"></div>
+  </div>
+  <p class="hint">a x + b y = e و c x + d y = f.</p>
+  <p style="margin-top:12px"><button onclick="runSolve2()">احسب</button></p>
+  <div id="s2out"></div>
+</section>
+<section>
+  <h2>4) ضرب المصفوفات وحل ثلاث معادلات</h2>
+  <div class="grid">
+    <div><label for="x1">A: a11</label><input id="x1" value="1"></div>
+    <div><label for="x2">a12</label><input id="x2" value="2"></div>
+    <div><label for="x3">a21</label><input id="x3" value="3"></div>
+    <div><label for="x4">a22</label><input id="x4" value="4"></div>
+    <div><label for="y1">B: b11</label><input id="y1" value="5"></div>
+    <div><label for="y2">b12</label><input id="y2" value="6"></div>
+    <div><label for="y3">b21</label><input id="y3" value="7"></div>
+    <div><label for="y4">b22</label><input id="y4" value="8"></div>
+  </div>
+  <p style="margin-top:12px"><button onclick="runMultiply()">احسب</button></p>
+  <div id="mulout"></div>
+  <div class="grid" style="margin-top:16px">
+    <div><label for="b1">ناتج المعادلة 1</label><input id="b1" value="8"></div>
+    <div><label for="b2">ناتج 2</label><input id="b2" value="-11"></div>
+    <div><label for="b3">ناتج 3</label><input id="b3" value="-3"></div>
+  </div>
+  <p class="hint">نفس مصفوفة 3x3 من القسم الثاني: 2x - y = 8 و -x + 2y - z = -11 و -y + 2z = -3.</p>
+  <p style="margin-top:12px"><button onclick="runSolve3()">احسب</button></p>
+  <div id="s3out"></div>
+</section>
+<footer>أداة طالب غير رسمية، من إعداد Amer Karim</footer>
+</main>
+<script src="lib.js"></script>
+<script>
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function n(v){return Number(v).toPrecision(4)}
+function show(box,rows,note){
+  var html='<table>';
+  rows.forEach(function(r){ html+='<tr><th>'+r[0]+'</th><td class="num">'+r[1]+'</td></tr>'; });
+  box.innerHTML=html+'</table><p class="hint">'+note+'</p>';
+}
+function matText(M){
+  return M.map(function(row){return '['+row.map(function(x){return Number(x).toPrecision(4)}).join(', ')+']';}).join('  ');
+}
+function runTwo(){
+  var box=$('twoout');
+  try{
+    var A=[[Number($('a').value),Number($('b').value)],[Number($('c').value),Number($('d').value)]];
+    var d=MatrixCore.det2(A);
+    var rows=[['المحدد det A', n(d)]];
+    if(Math.abs(d)>1e-12){
+      rows.push(['المعكوس', matText(MatrixCore.inverse2(A))]);
+      rows.push(['الأثر', n(MatrixCore.trace(A))]);
+    }
+    show(box,rows,'A⁻¹ = (1/det) [[d, -b], [-c, a]]. اضرب A في معكوسها تحصل على مصفوفة الوحدة.');
+  }catch(e){box.innerHTML='<p class="err">'+esc(e.message)+'</p>'}
+}
+function runThree(){
+  var box=$('threeout');
+  try{
+    var A=[[Number($('m11').value),Number($('m12').value),Number($('m13').value)],
+           [Number($('m21').value),Number($('m22').value),Number($('m23').value)],
+           [Number($('m31').value),Number($('m32').value),Number($('m33').value)]];
+    var d=MatrixCore.det3(A);
+    var rows=[['المحدد det A', n(d)]];
+    if(Math.abs(d)>1e-12) rows.push(['المعكوس', matText(MatrixCore.inverse3(A))]);
+    show(box,rows,'المحدد صفر يعني أن الصفوف مترابطة، والمصفوفة لا تقبل معكوسًا.');
+  }catch(e){box.innerHTML='<p class="err">'+esc(e.message)+'</p>'}
+}
+</script>
+<script>
+function runSolve2(){
+  var box=$('s2out');
+  try{
+    var s=MatrixCore.solve2(Number($('e1a').value),Number($('e1b').value),Number($('e2a').value),Number($('e2b').value),Number($('e1c').value),Number($('e2c').value));
+    show(box,[['x', n(s.x)],['y', n(s.y)],['المحدد', n(s.det)]],
+      'طريقة كرامر: x = det(Ax)/det(A) و y = det(Ay)/det(A). تحقق بالتعويض في المعادلتين.');
+  }catch(e){box.innerHTML='<p class="err">'+esc(e.message)+'</p>'}
+}
+function runMultiply(){
+  var box=$('mulout');
+  try{
+    var A=[[Number($('x1').value),Number($('x2').value)],[Number($('x3').value),Number($('x4').value)]];
+    var B=[[Number($('y1').value),Number($('y2').value)],[Number($('y3').value),Number($('y4').value)]];
+    var C=MatrixCore.multiply(A,B);
+    show(box,[['A × B', matText(C)],['det A', n(MatrixCore.det2(A))],['det B', n(MatrixCore.det2(B))],['det(A × B)', n(MatrixCore.det2(C))]],
+      'الضرب ليس إبداليًا: A × B لا تساوي B × A عادة. لكن det(A × B) = det A × det B.');
+  }catch(e){box.innerHTML='<p class="err">'+esc(e.message)+'</p>'}
+}
+function runSolve3(){
+  var box=$('s3out');
+  try{
+    var A=[[Number($('m11').value),Number($('m12').value),Number($('m13').value)],
+           [Number($('m21').value),Number($('m22').value),Number($('m23').value)],
+           [Number($('m31').value),Number($('m32').value),Number($('m33').value)]];
+    var b=[Number($('b1').value),Number($('b2').value),Number($('b3').value)];
+    var s=MatrixCore.solve3(A,b);
+    var check=A.map(function(row){return row[0]*s.x+row[1]*s.y+row[2]*s.z;});
+    show(box,[['x', n(s.x)],['y', n(s.y)],['z', n(s.z)],['المحدد', n(s.det)],['التحقق بالتعويض', check.map(function(v){return Number(v).toPrecision(4)}).join(', ')]],
+      'لو التحقق رجع نفس الأطراف الثابتة فالحل صحيح.');
+  }catch(e){box.innerHTML='<p class="err">'+esc(e.message)+'</p>'}
+}
+runTwo();runThree();runSolve2();runMultiply();runSolve3();
+</script>
+</html>
