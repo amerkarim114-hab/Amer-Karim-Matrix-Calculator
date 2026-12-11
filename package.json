@@ -1,0 +1,12 @@
+{
+  "name": "amer-karim-matrix-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "2x2 and 3x3 matrix calculator: determinant, inverse, product, Cramer's rule, by Amer Karim",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "author": "Amer Karim"
+}
