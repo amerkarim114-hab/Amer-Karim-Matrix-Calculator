@@ -55,7 +55,7 @@
 }
 </script>
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Amer Karim Matrix Calculator</title>
@@ -82,23 +82,23 @@ footer{color:var(--muted);font-size:.82rem;text-align:center;padding:8px 0 24px}
 </style>
 <header>
   <h1>Amer Karim Matrix Calculator</h1>
-  <p>المحدد والمعكوس، ضرب المصفوفات، وحل المعادلات بطريقة كرامر</p>
+  <p>Determinants, inverses, matrix multiplication and Cramer's rule</p>
 </header>
 <main>
 <section>
-  <h2>1) المحدد والمعكوس (2×2)</h2>
+  <h2>1) Determinant and inverse (2×2)</h2>
   <div class="grid">
     <div><label for="a">a</label><input id="a" value="4"></div>
     <div><label for="b">b</label><input id="b" value="7"></div>
     <div><label for="c">c</label><input id="c" value="2"></div>
     <div><label for="d">d</label><input id="d" value="6"></div>
   </div>
-  <p class="hint">المصفوفة [[a, b], [c, d]]. المحدد ad − bc. لو صفر فلا يوجد معكوس.</p>
-  <p style="margin-top:12px"><button onclick="runTwo()">احسب</button></p>
+  <p class="hint">Matrix [[a, b], [c, d]]. The determinant is ad - bc. A zero determinant means no inverse exists.</p>
+  <p style="margin-top:12px"><button onclick="runTwo()">Calculate</button></p>
   <div id="twoout"></div>
 </section>
 <section>
-  <h2>2) المحدد والمعكوس (3×3)</h2>
+  <h2>2) Determinant and inverse (3×3)</h2>
   <div class="grid">
     <div><label for="m11">a11</label><input id="m11" value="2"></div>
     <div><label for="m12">a12</label><input id="m12" value="-1"></div>
@@ -110,25 +110,25 @@ footer{color:var(--muted);font-size:.82rem;text-align:center;padding:8px 0 24px}
     <div><label for="m32">a32</label><input id="m32" value="-1"></div>
     <div><label for="m33">a33</label><input id="m33" value="2"></div>
   </div>
-  <p style="margin-top:12px"><button onclick="runThree()">احسب</button></p>
+  <p style="margin-top:12px"><button onclick="runThree()">Calculate</button></p>
   <div id="threeout"></div>
 </section>
 <section>
-  <h2>3) حل معادلتين بطريقة كرامر</h2>
+  <h2>3) Solve two equations using Cramer's rule</h2>
   <div class="grid">
     <div><label for="e1a">a</label><input id="e1a" value="2"></div>
     <div><label for="e1b">b</label><input id="e1b" value="3"></div>
-    <div><label for="e1c">الناتج</label><input id="e1c" value="7"></div>
+    <div><label for="e1c">Right-hand side</label><input id="e1c" value="7"></div>
     <div><label for="e2a">c</label><input id="e2a" value="1"></div>
     <div><label for="e2b">d</label><input id="e2b" value="-1"></div>
-    <div><label for="e2c">الناتج</label><input id="e2c" value="1"></div>
+    <div><label for="e2c">Right-hand side</label><input id="e2c" value="1"></div>
   </div>
-  <p class="hint">a x + b y = e و c x + d y = f.</p>
-  <p style="margin-top:12px"><button onclick="runSolve2()">احسب</button></p>
+  <p class="hint">a x + b y = e and c x + d y = f.</p>
+  <p style="margin-top:12px"><button onclick="runSolve2()">Calculate</button></p>
   <div id="s2out"></div>
 </section>
 <section>
-  <h2>4) ضرب المصفوفات وحل ثلاث معادلات</h2>
+  <h2>4) Matrix multiplication and three-equation systems</h2>
   <div class="grid">
     <div><label for="x1">A: a11</label><input id="x1" value="1"></div>
     <div><label for="x2">a12</label><input id="x2" value="2"></div>
@@ -139,22 +139,23 @@ footer{color:var(--muted);font-size:.82rem;text-align:center;padding:8px 0 24px}
     <div><label for="y3">b21</label><input id="y3" value="7"></div>
     <div><label for="y4">b22</label><input id="y4" value="8"></div>
   </div>
-  <p style="margin-top:12px"><button onclick="runMultiply()">احسب</button></p>
+  <p style="margin-top:12px"><button onclick="runMultiply()">Calculate</button></p>
   <div id="mulout"></div>
   <div class="grid" style="margin-top:16px">
-    <div><label for="b1">ناتج المعادلة 1</label><input id="b1" value="8"></div>
-    <div><label for="b2">ناتج 2</label><input id="b2" value="-11"></div>
-    <div><label for="b3">ناتج 3</label><input id="b3" value="-3"></div>
+    <div><label for="b1">Right-hand side 1</label><input id="b1" value="8"></div>
+    <div><label for="b2">Right-hand side 2</label><input id="b2" value="-11"></div>
+    <div><label for="b3">Right-hand side 3</label><input id="b3" value="-3"></div>
   </div>
-  <p class="hint">نفس مصفوفة 3x3 من القسم الثاني: 2x - y = 8 و -x + 2y - z = -11 و -y + 2z = -3.</p>
-  <p style="margin-top:12px"><button onclick="runSolve3()">احسب</button></p>
+  <p class="hint">Uses the 3x3 matrix from section 2: 2x - y = 8 و -x + 2y - z = -11 و -y + 2z = -3.</p>
+  <p style="margin-top:12px"><button onclick="runSolve3()">Calculate</button></p>
   <div id="s3out"></div>
 </section>
-<footer>أداة طالب غير رسمية، من إعداد Amer Karim</footer>
+<footer>Unofficial student tool by Amer Karim</footer>
 </main>
 <script src="lib.js"></script>
 <script>
 function $(id){return document.getElementById(id)}
+function read(id){var value=$(id).value.trim(); if(value==='') throw new Error('Enter a value for '+id); var n=Number(value); if(!Number.isFinite(n)) throw new Error('Enter a finite number for '+id); return n;}
 function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
 function n(v){return Number(v).toPrecision(4)}
 function show(box,rows,note){
@@ -168,26 +169,26 @@ function matText(M){
 function runTwo(){
   var box=$('twoout');
   try{
-    var A=[[Number($('a').value),Number($('b').value)],[Number($('c').value),Number($('d').value)]];
+    var A=[[read('a'),read('b')],[read('c'),read('d')]];
     var d=MatrixCore.det2(A);
-    var rows=[['المحدد det A', n(d)]];
+    var rows=[['Determinant of A', n(d)]];
     if(Math.abs(d)>1e-12){
-      rows.push(['المعكوس', matText(MatrixCore.inverse2(A))]);
-      rows.push(['الأثر', n(MatrixCore.trace(A))]);
+      rows.push(['Inverse', matText(MatrixCore.inverse2(A))]);
+      rows.push(['Trace', n(MatrixCore.trace(A))]);
     }
-    show(box,rows,'A⁻¹ = (1/det) [[d, -b], [-c, a]]. اضرب A في معكوسها تحصل على مصفوفة الوحدة.');
+    show(box,rows,'A⁻¹ = (1/det) [[d, -b], [-c, a]]. Multiplying A by its inverse gives the identity matrix.');
   }catch(e){box.innerHTML='<p class="err">'+esc(e.message)+'</p>'}
 }
 function runThree(){
   var box=$('threeout');
   try{
-    var A=[[Number($('m11').value),Number($('m12').value),Number($('m13').value)],
-           [Number($('m21').value),Number($('m22').value),Number($('m23').value)],
-           [Number($('m31').value),Number($('m32').value),Number($('m33').value)]];
+    var A=[[read('m11'),read('m12'),read('m13')],
+           [read('m21'),read('m22'),read('m23')],
+           [read('m31'),read('m32'),read('m33')]];
     var d=MatrixCore.det3(A);
-    var rows=[['المحدد det A', n(d)]];
-    if(Math.abs(d)>1e-12) rows.push(['المعكوس', matText(MatrixCore.inverse3(A))]);
-    show(box,rows,'المحدد صفر يعني أن الصفوف مترابطة، والمصفوفة لا تقبل معكوسًا.');
+    var rows=[['Determinant of A', n(d)]];
+    if(Math.abs(d)>1e-12) rows.push(['Inverse', matText(MatrixCore.inverse3(A))]);
+    show(box,rows,'A zero determinant means the rows are dependent and the matrix has no inverse.');
   }catch(e){box.innerHTML='<p class="err">'+esc(e.message)+'</p>'}
 }
 </script>
@@ -195,32 +196,32 @@ function runThree(){
 function runSolve2(){
   var box=$('s2out');
   try{
-    var s=MatrixCore.solve2(Number($('e1a').value),Number($('e1b').value),Number($('e2a').value),Number($('e2b').value),Number($('e1c').value),Number($('e2c').value));
-    show(box,[['x', n(s.x)],['y', n(s.y)],['المحدد', n(s.det)]],
-      'طريقة كرامر: x = det(Ax)/det(A) و y = det(Ay)/det(A). تحقق بالتعويض في المعادلتين.');
+    var s=MatrixCore.solve2(read('e1a'),read('e1b'),read('e2a'),read('e2b'),read('e1c'),read('e2c'));
+    show(box,[['x', n(s.x)],['y', n(s.y)],['Determinant', n(s.det)]],
+      'Cramer\'s rule: x = det(Ax)/det(A) and y = det(Ay)/det(A). Verify by substitution.');
   }catch(e){box.innerHTML='<p class="err">'+esc(e.message)+'</p>'}
 }
 function runMultiply(){
   var box=$('mulout');
   try{
-    var A=[[Number($('x1').value),Number($('x2').value)],[Number($('x3').value),Number($('x4').value)]];
-    var B=[[Number($('y1').value),Number($('y2').value)],[Number($('y3').value),Number($('y4').value)]];
+    var A=[[read('x1'),read('x2')],[read('x3'),read('x4')]];
+    var B=[[read('y1'),read('y2')],[read('y3'),read('y4')]];
     var C=MatrixCore.multiply(A,B);
     show(box,[['A × B', matText(C)],['det A', n(MatrixCore.det2(A))],['det B', n(MatrixCore.det2(B))],['det(A × B)', n(MatrixCore.det2(C))]],
-      'الضرب ليس إبداليًا: A × B لا تساوي B × A عادة. لكن det(A × B) = det A × det B.');
+      'Matrix multiplication is generally not commutative. However, det(A × B) = det A × det B.');
   }catch(e){box.innerHTML='<p class="err">'+esc(e.message)+'</p>'}
 }
 function runSolve3(){
   var box=$('s3out');
   try{
-    var A=[[Number($('m11').value),Number($('m12').value),Number($('m13').value)],
-           [Number($('m21').value),Number($('m22').value),Number($('m23').value)],
-           [Number($('m31').value),Number($('m32').value),Number($('m33').value)]];
-    var b=[Number($('b1').value),Number($('b2').value),Number($('b3').value)];
+    var A=[[read('m11'),read('m12'),read('m13')],
+           [read('m21'),read('m22'),read('m23')],
+           [read('m31'),read('m32'),read('m33')]];
+    var b=[read('b1'),read('b2'),read('b3')];
     var s=MatrixCore.solve3(A,b);
     var check=A.map(function(row){return row[0]*s.x+row[1]*s.y+row[2]*s.z;});
-    show(box,[['x', n(s.x)],['y', n(s.y)],['z', n(s.z)],['المحدد', n(s.det)],['التحقق بالتعويض', check.map(function(v){return Number(v).toPrecision(4)}).join(', ')]],
-      'لو التحقق رجع نفس الأطراف الثابتة فالحل صحيح.');
+    show(box,[['x', n(s.x)],['y', n(s.y)],['z', n(s.z)],['Determinant', n(s.det)],['Substitution check', check.map(function(v){return Number(v).toPrecision(4)}).join(', ')]],
+      'The substitution results should match the right-hand side values.');
   }catch(e){box.innerHTML='<p class="err">'+esc(e.message)+'</p>'}
 }
 runTwo();runThree();runSolve2();runMultiply();runSolve3();

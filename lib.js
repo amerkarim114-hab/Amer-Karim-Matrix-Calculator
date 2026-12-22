@@ -3,14 +3,15 @@
   'use strict';
 
   function num(v, name) {
+    if (v === null || v === undefined || (typeof v === 'string' && v.trim() === '')) throw new Error('Value ' + name + ' is required');
     var n = Number(v);
-    if (!isFinite(n)) throw new Error('القيمة ' + name + ' مش رقم');
+    if (!isFinite(n)) throw new Error('Value ' + name + ' must be a finite number');
     return n;
   }
   function matrix(m, rows, cols, name) {
-    if (!Array.isArray(m) || m.length !== rows) throw new Error('المصفوفة ' + name + ' لازم تكون ' + rows + '×' + cols);
+    if (!Array.isArray(m) || m.length !== rows) throw new Error('Matrix ' + name + ' must have dimensions ' + rows + '×' + cols);
     return m.map(function (row, i) {
-      if (!Array.isArray(row) || row.length !== cols) throw new Error('المصفوفة ' + name + ' لازم تكون ' + rows + '×' + cols);
+      if (!Array.isArray(row) || row.length !== cols) throw new Error('Matrix ' + name + ' must have dimensions ' + rows + '×' + cols);
       return row.map(function (x, j) { return num(x, name + (i + 1) + (j + 1)); });
     });
   }
@@ -31,14 +32,14 @@
   function inverse2(m) {
     m = mat2(m, 'A');
     var d = det2(m);
-    if (Math.abs(d) < 1e-12) throw new Error('المحدد صفر، فلا يوجد معكوس');
+    if (Math.abs(d) < 1e-12) throw new Error('The determinant is zero; no inverse exists');
     return [[m[1][1] / d, -m[0][1] / d], [-m[1][0] / d, m[0][0] / d]];
   }
 
   function inverse3(m) {
     m = mat3(m, 'A');
     var d = det3(m);
-    if (Math.abs(d) < 1e-12) throw new Error('المحدد صفر، فلا يوجد معكوس');
+    if (Math.abs(d) < 1e-12) throw new Error('The determinant is zero; no inverse exists');
     var c = [
       [m[1][1] * m[2][2] - m[1][2] * m[2][1], -(m[0][1] * m[2][2] - m[0][2] * m[2][1]), m[0][1] * m[1][2] - m[0][2] * m[1][1]],
       [-(m[1][0] * m[2][2] - m[1][2] * m[2][0]), m[0][0] * m[2][2] - m[0][2] * m[2][0], -(m[0][0] * m[1][2] - m[0][2] * m[1][0])],
@@ -48,9 +49,9 @@
   }
 
   function multiply(A, B) {
-    if (!Array.isArray(A) || !Array.isArray(B) || !A.length || !B.length) throw new Error('مصفوفتان مطلوبتان');
+    if (!Array.isArray(A) || !Array.isArray(B) || !A.length || !B.length) throw new Error('Two matrices are required');
     var rows = A.length, inner = A[0].length, cols = B[0].length;
-    if (B.length !== inner) throw new Error('عدد أعمدة الأولى لازم يساوي عدد صفوف الثانية');
+    if (B.length !== inner) throw new Error('The first matrix column count must match the second matrix row count');
     var out = [];
     for (var i = 0; i < rows; i++) {
       out.push([]);
@@ -64,7 +65,7 @@
   }
 
   function add(A, B) {
-    if (A.length !== B.length || A[0].length !== B[0].length) throw new Error('المصفوفتان لازم يكونا بنفس الأبعاد');
+    if (A.length !== B.length || A[0].length !== B[0].length) throw new Error('Matrices must have the same dimensions');
     return A.map(function (row, i) { return row.map(function (x, j) { return num(x, 'A') + num(B[i][j], 'B'); }); });
   }
 
@@ -73,7 +74,7 @@
   }
 
   function trace(A) {
-    if (A.length !== A[0].length) throw new Error('الأثر لمصفوفة مربعة فقط');
+    if (A.length !== A[0].length) throw new Error('Trace requires a square matrix');
     return A.reduce(function (s, row, i) { return s + num(row[i], 'A'); }, 0);
   }
 
@@ -81,16 +82,16 @@
   function solve2(a, b, c, d, e, f) {
     a = num(a, 'a'); b = num(b, 'b'); c = num(c, 'c'); d = num(d, 'd'); e = num(e, 'e'); f = num(f, 'f');
     var det = a * d - b * c;
-    if (Math.abs(det) < 1e-12) throw new Error('المحدد صفر، فلا يوجد حل وحيد');
+    if (Math.abs(det) < 1e-12) throw new Error('The determinant is zero; no unique solution exists');
     return { x: (e * d - b * f) / det, y: (a * f - e * c) / det, det: det };
   }
 
   // Cramer's rule for three equations
   function solve3(A, b) {
     A = mat3(A, 'A');
-    if (!Array.isArray(b) || b.length !== 3) throw new Error('مطلوب ثلاثة أطراف ثابتة');
+    if (!Array.isArray(b) || b.length !== 3) throw new Error('Three right-hand side values are required');
     var d = det3(A);
-    if (Math.abs(d) < 1e-12) throw new Error('المحدد صفر، فلا يوجد حل وحيد');
+    if (Math.abs(d) < 1e-12) throw new Error('The determinant is zero; no unique solution exists');
     var out = {};
     ['x', 'y', 'z'].forEach(function (name, col) {
       var m = A.map(function (row, i) {
