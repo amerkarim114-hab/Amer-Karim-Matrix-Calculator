@@ -197,7 +197,7 @@ function runSolve2(){
   var box=$('s2out');
   try{
     var s=MatrixCore.solve2(read('e1a'),read('e1b'),read('e2a'),read('e2b'),read('e1c'),read('e2c'));
-    show(box,[['x', n(s.x)],['y', n(s.y)],['Determinant', n(s.det)],
+    show(box,[['x', n(s.x)],['y', n(s.y)],['Determinant', n(s.det)]],
       'Cramer\'s rule: x = det(Ax)/det(A) and y = det(Ay)/det(A). Verify by substitution.');
   }catch(e){box.innerHTML='<p class="err">'+esc(e.message)+'</p>'}
 }
@@ -207,7 +207,7 @@ function runMultiply(){
     var A=[[read('x1'),read('x2')],[read('x3'),read('x4')]];
     var B=[[read('y1'),read('y2')],[read('y3'),read('y4')]];
     var C=MatrixCore.multiply(A,B);
-    show(box,[['A × B', matText(C)],['det A', n(MatrixCore.det2(A))],['det B', n(MatrixCore.det2(B))],['det(A × B)', n(MatrixCore.det2(C))],
+    show(box,[['A × B', matText(C)],['det A', n(MatrixCore.det2(A))],['det B', n(MatrixCore.det2(B))],['det(A × B)', n(MatrixCore.det2(C))]],
       'Matrix multiplication is generally not commutative. However, det(A × B) = det A × det B.');
   }catch(e){box.innerHTML='<p class="err">'+esc(e.message)+'</p>'}
 }
@@ -220,7 +220,7 @@ function runSolve3(){
     var b=[read('b1'),read('b2'),read('b3')];
     var s=MatrixCore.solve3(A,b);
     var check=A.map(function(row){return row[0]*s.x+row[1]*s.y+row[2]*s.z;});
-    show(box,[['x', n(s.x)],['y', n(s.y)],['z', n(s.z)],['Determinant', n(s.det)],['Substitution check', check.map(function(v){return Number(v).toPrecision(4)}).join(', ')],
+    show(box,[['x', n(s.x)],['y', n(s.y)],['z', n(s.z)],['Determinant', n(s.det)],['Substitution check', check.map(function(v){return Number(v).toPrecision(4)}).join(', ')]],
       'The substitution results should match the right-hand side values.');
   }catch(e){box.innerHTML='<p class="err">'+esc(e.message)+'</p>'}
 }
