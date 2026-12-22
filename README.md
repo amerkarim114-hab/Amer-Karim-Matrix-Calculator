@@ -21,7 +21,7 @@ Matrices for secondary-school maths and engineering: determinants and inverses f
 
 | File | Purpose |
 |---|---|
-| `index.html` | the page (Arabic, right to left) |
+| `index.html` | the English interface (left to right) |
 | `lib.js` | the maths: determinants, inverses, multiply, add, transpose, Cramer |
 | `test.js` | Node tests: known values plus 500 random cases |
 
