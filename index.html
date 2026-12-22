@@ -155,6 +155,7 @@ footer{color:var(--muted);font-size:.82rem;text-align:center;padding:8px 0 24px}
 <script src="lib.js"></script>
 <script>
 function $(id){return document.getElementById(id)}
+function read(id){var value=$(id).value.trim(); if(value==='') throw new Error('Enter a value for '+id); var n=Number(value); if(!Number.isFinite(n)) throw new Error('Enter a finite number for '+id); return n;}
 function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
 function n(v){return Number(v).toPrecision(4)}
 function show(box,rows,note){
@@ -168,7 +169,7 @@ function matText(M){
 function runTwo(){
   var box=$('twoout');
   try{
-    var A=[[Number($('a').value),Number($('b').value)],[Number($('c').value),Number($('d').value)]];
+    var A=[[read('a'),read('b')],[read('c'),read('d')]];
     var d=MatrixCore.det2(A);
     var rows=[['Determinant of A', n(d)]];
     if(Math.abs(d)>1e-12){
@@ -181,9 +182,9 @@ function runTwo(){
 function runThree(){
   var box=$('threeout');
   try{
-    var A=[[Number($('m11').value),Number($('m12').value),Number($('m13').value)],
-           [Number($('m21').value),Number($('m22').value),Number($('m23').value)],
-           [Number($('m31').value),Number($('m32').value),Number($('m33').value)]];
+    var A=[[read('m11'),read('m12'),read('m13')],
+           [read('m21'),read('m22'),read('m23')],
+           [read('m31'),read('m32'),read('m33')]];
     var d=MatrixCore.det3(A);
     var rows=[['Determinant of A', n(d)]];
     if(Math.abs(d)>1e-12) rows.push(['Inverse', matText(MatrixCore.inverse3(A))]);
@@ -195,7 +196,7 @@ function runThree(){
 function runSolve2(){
   var box=$('s2out');
   try{
-    var s=MatrixCore.solve2(Number($('e1a').value),Number($('e1b').value),Number($('e2a').value),Number($('e2b').value),Number($('e1c').value),Number($('e2c').value));
+    var s=MatrixCore.solve2(read('e1a'),read('e1b'),read('e2a'),read('e2b'),read('e1c'),read('e2c'));
     show(box,[['x', n(s.x)],['y', n(s.y)],['Determinant', n(s.det)],
       'Cramer's rule: x = det(Ax)/det(A) and y = det(Ay)/det(A). Verify by substitution.');
   }catch(e){box.innerHTML='<p class="err">'+esc(e.message)+'</p>'}
@@ -203,8 +204,8 @@ function runSolve2(){
 function runMultiply(){
   var box=$('mulout');
   try{
-    var A=[[Number($('x1').value),Number($('x2').value)],[Number($('x3').value),Number($('x4').value)]];
-    var B=[[Number($('y1').value),Number($('y2').value)],[Number($('y3').value),Number($('y4').value)]];
+    var A=[[read('x1'),read('x2')],[read('x3'),read('x4')]];
+    var B=[[read('y1'),read('y2')],[read('y3'),read('y4')]];
     var C=MatrixCore.multiply(A,B);
     show(box,[['A × B', matText(C)],['det A', n(MatrixCore.det2(A))],['det B', n(MatrixCore.det2(B))],['det(A × B)', n(MatrixCore.det2(C))],
       'Matrix multiplication is generally not commutative. However, det(A × B) = det A × det B.');
@@ -213,10 +214,10 @@ function runMultiply(){
 function runSolve3(){
   var box=$('s3out');
   try{
-    var A=[[Number($('m11').value),Number($('m12').value),Number($('m13').value)],
-           [Number($('m21').value),Number($('m22').value),Number($('m23').value)],
-           [Number($('m31').value),Number($('m32').value),Number($('m33').value)]];
-    var b=[Number($('b1').value),Number($('b2').value),Number($('b3').value)];
+    var A=[[read('m11'),read('m12'),read('m13')],
+           [read('m21'),read('m22'),read('m23')],
+           [read('m31'),read('m32'),read('m33')]];
+    var b=[read('b1'),read('b2'),read('b3')];
     var s=MatrixCore.solve3(A,b);
     var check=A.map(function(row){return row[0]*s.x+row[1]*s.y+row[2]*s.z;});
     show(box,[['x', n(s.x)],['y', n(s.y)],['z', n(s.z)],['Determinant', n(s.det)],['Substitution check', check.map(function(v){return Number(v).toPrecision(4)}).join(', ')],
