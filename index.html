@@ -198,7 +198,7 @@ function runSolve2(){
   try{
     var s=MatrixCore.solve2(read('e1a'),read('e1b'),read('e2a'),read('e2b'),read('e1c'),read('e2c'));
     show(box,[['x', n(s.x)],['y', n(s.y)],['Determinant', n(s.det)],
-      'Cramer's rule: x = det(Ax)/det(A) and y = det(Ay)/det(A). Verify by substitution.');
+      'Cramer\'s rule: x = det(Ax)/det(A) and y = det(Ay)/det(A). Verify by substitution.');
   }catch(e){box.innerHTML='<p class="err">'+esc(e.message)+'</p>'}
 }
 function runMultiply(){
